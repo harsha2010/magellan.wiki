@@ -1,0 +1,68 @@
+# Scala API
+
+Magellan is hosted on [Spark Packages](http://spark-packages.org/package/harsha2010/magellan)
+
+When launching the Spark Shell, Magellan can be included like any other spark package using the --packages option:
+
+	> $SPARK_HOME/bin/spark-shell --packages harsha2010:magellan:1.0.0-s_2.10
+
+A few common packages you might want to import within Magellan
+	
+	import org.apache.magellan._
+	import org.apache.spark.sql.magellan.dsl.expressions._
+	import org.apache.magellan.{Point, PolyLine, Polygon}
+	import org.apache.spark.sql.types._
+
+## Data Structures
+
+### Point
+
+	val points = sc.parallelize(Seq((-1.0, -1.0), (-1.0, 1.0), (1.0, -1.0))).toDF("x", "y").select(point($"x", $"y").as("point"))
+	
+	points.show()
+	
+	+-----------------+
+	|            point|
+	+-----------------+
+	|Point(-1.0, -1.0)|
+	| Point(-1.0, 1.0)|
+	| Point(1.0, -1.0)|
+	+-----------------+
+	
+### Polygon
+
+	case class PolygonRecord(polygon: Polygon)
+	
+	val ring = Array(new Point(1.0, 1.0), new Point(1.0, -1.0),
+      new Point(-1.0, -1.0), new Point(-1.0, 1.0),
+      new Point(1.0, 1.0))
+    val polygons = sc.parallelize(Seq(
+        PolygonRecord(new Polygon(Array(0), ring))
+      )).toDF()
+      
+    polygons.show()
+    
+    +--------------------+
+	|             polygon|
+	+--------------------+
+	|Polygon(5, Vector...|
+	+--------------------+
+
+## Predicates
+
+### within
+
+	polygons.select(point(0.5, 0.5) within $"polygon").count()
+
+### intersects
+
+	points.join(polygons).where($"point" intersects $"polygon").show()
+	
+	+-----------------+--------------------+
+	|            point|             polygon|
+	+-----------------+--------------------+
+	|Point(-1.0, -1.0)|Polygon(5, Vector...|
+	| Point(-1.0, 1.0)|Polygon(5, Vector...|
+	| Point(1.0, -1.0)|Polygon(5, Vector...|
+	+-----------------+--------------------+
+
