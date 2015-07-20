@@ -4,7 +4,7 @@ Uber has made a dataset available [here](https://www.google.com/url?q=https%3A%2
 
 The dataset consists of a tripId, the timestamp, the latitude and longitude and represents the GPS coordinates of a variety of trips within San Francisco.
 
-Our goal in this example will be to join the Uber dataset with the San Francisco neighborhood dataset provided by Zillow to obtain some interesting insights into the patterns of Uber trips in SF.
+Our goal in this example will be to join the Uber dataset with the San Francisco neighborhood dataset [here](http://www.arcgis.com/home/item.html?id=3b2a461c2c7848899b7b4cbfa9ebdb67) to obtain some interesting insights into the patterns of Uber trips in SF.
 
 Some Imports first:
 
