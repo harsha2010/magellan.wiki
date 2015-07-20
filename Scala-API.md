@@ -8,9 +8,8 @@ When launching the Spark Shell, Magellan can be included like any other spark pa
 
 A few common packages you might want to import within Magellan
 	
-	import org.apache.magellan._
+	import magellan._
 	import org.apache.spark.sql.magellan.dsl.expressions._
-	import org.apache.magellan.{Point, PolyLine, Polygon}
 	import org.apache.spark.sql.types._
 
 ## Data Structures
