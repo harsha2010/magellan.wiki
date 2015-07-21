@@ -16,6 +16,7 @@ For this example, you may want to import the following:
 ### Point
 
 	PointRecord = Row("id", "point")
+
 	points = sc.parallelize([
 	  (0, Point(-1.0, -1.0)),
 	  (1, Point(-1.0, 1.0)),
