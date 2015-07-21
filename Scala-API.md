@@ -47,8 +47,8 @@ A few common packages you might want to import within Magellan
 	val rect = Array(
 	  new Point(0.0, 0.0),
 	  new Point(2.0, 0.0),
-	  new Point(2.0, -1.0),
-	  new Point(0.0, -1.0),
+	  new Point(2.0, 1.0),
+	  new Point(0.0, 1.0),
 	  new Point(0.0, 0.0))
 	
 	val polygons = sc.parallelize(Seq(
