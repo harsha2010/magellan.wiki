@@ -35,7 +35,7 @@ A few common packages you might want to import within Magellan
 	
 ### Polygon
 
-	case class PolygonWrapper(polygon: Polygon)
+	case class PolygonRecord(polygon: Polygon)
 	
 	val square = Array(
 	  new Point(1.0, 1.0),
@@ -52,8 +52,8 @@ A few common packages you might want to import within Magellan
 	  new Point(0.0, 0.0))
 	
 	val polygons = sc.parallelize(Seq(
-	  PolygonWrapper(new Polygon(Array(0), square)),
-	  PolygonWrapper(new Polygon(Array(0), rect))
+	  PolygonRecord(new Polygon(Array(0), square)),
+	  PolygonRecord(new Polygon(Array(0), rect))
 	)).toDF()
 	
 	polygons.show()
