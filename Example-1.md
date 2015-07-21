@@ -75,7 +75,7 @@ Read the SF neighborhoods shapefiles into a `DataFrame`:
 	|neighborho|Financial Distric...|
 	+----------+--------------------+
 
-Next, join the Uber dataset with neighborhoods dataset to add neighborhood as a feature to the former. Before we do this, however, we need to ensure that the two datasets use the same coordinate system. In this example, we will translate the Uber dataset to use the coordinate system used by the neighborhoods dataset: State Plane Coordinate System (ID=403).
+Next, join the Uber dataset with the neighborhoods dataset to add neighborhood as a feature to the former. Before we do this, however, we need to ensure that the two datasets use the same coordinate system. In this example, we will translate the Uber dataset to use the coordinate system used by the neighborhoods dataset: State Plane Coordinate System (ID=403).
 
 We can transform shapes in Magellan using a transformer as follows:
 
