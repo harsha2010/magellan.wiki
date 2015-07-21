@@ -2,7 +2,7 @@
 
 Uber has made a dataset available [here](https://www.google.com/url?q=https%3A%2F%2Fraw.githubusercontent.com%2Fdima42%2Fuber-gps-analysis%2Fmaster%2Fgpsdata%2Fall.tsv&sa=D&sntz=1&usg=AFQjCNGFbsMyKJYGVsV_oaqRLU5HDzqZSg). This dataset represents the GPS coordinates of a variety of trips within San Francisco, consisting of the following columns: `tripId`, `timestamp`, `latitude` and `longitude`.
 
-Our goal in this example is to join the Uber dataset with the San Francisco neighborhood dataset [here](http://www.arcgis.com/home/item.html?id=3b2a461c2c7848899b7b4cbfa9ebdb67) to obtain some interesting insights into the patterns of Uber trips in SF.
+Our goal in this example is to join the Uber dataset with the San Francisco neighborhoods dataset [here](http://www.arcgis.com/home/item.html?id=3b2a461c2c7848899b7b4cbfa9ebdb67) to obtain some interesting insights into the patterns of Uber trips in SF.
 
 Some imports first:
 
@@ -41,7 +41,7 @@ Read the Uber dataset into a `DataFrame`:
 	+------+--------------------+--------------------+
 	
 
-Read the SF Neighborhoods shapefiles into a `DataFrame`:
+Read the SF neighborhoods shapefiles into a `DataFrame`:
 
 	val neighborhoods = sqlContext.read.format("magellan")
 	  .load("/path/to/sf_neighborhoods")
