@@ -1,12 +1,12 @@
 # Scala API
 
-Magellan is hosted on [Spark Packages](http://spark-packages.org/package/harsha2010/magellan)
+Magellan is hosted on [Spark Packages](http://spark-packages.org/package/harsha2010/magellan).
 
-When launching the Spark Shell, Magellan can be included like any other spark package using the --packages option:
+When launching the Spark Shell, Magellan can be included like any other spark package using the `--packages` option:
 
 	> $SPARK_HOME/bin/spark-shell --packages harsha2010:magellan:1.0.1-s_2.10
 
-A few common packages you might want to import within Magellan
+For this example, you may want to import the following:
 	
 	import magellan.{Point, Polygon}
 	import org.apache.spark.sql.magellan.dsl.expressions._
