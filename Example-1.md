@@ -94,7 +94,7 @@ We can transform shapes in Magellan using a transformer as follows:
 	  .where($"lambert".within($"polygon"))
 	  .cache()
 
-We can also look up a point by its latitude and longitude, convert it to Lambert coordinates using the transformer above, and see what neighborhood this point belongs in as follows:
+We can also look up a point by its latitude and longitude, convert it to Lambert coordinates using the transformer above, and see what neighborhood this point belongs to as follows:
 
 	neighborhoods.filter(point(6002280.813350363, 2119807.1564569413).within($"polygon"))
 	  .select($"metadata"("neighborho"))
