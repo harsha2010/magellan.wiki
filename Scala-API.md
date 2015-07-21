@@ -16,19 +16,19 @@ A few common packages you might want to import within Magellan
 
 ### Point
 
-val points = sc.parallelize(Seq((-1.0, -1.0), (-1.0, 1.0), (1.0, -1.0)))
-  .toDF("x", "y")
-  .select(point('x, 'y).as("point"))
-
-points.show()
+	val points = sc.parallelize(Seq((-1.0, -1.0), (-1.0, 1.0), (1.0, -1.0)))
+	  .toDF("x", "y")
+	  .select(point('x, 'y).as("point"))
 	
-+-----------------+
-|            point|
-+-----------------+
-|Point(-1.0, -1.0)|
-| Point(-1.0, 1.0)|
-| Point(1.0, -1.0)|
-+-----------------+
+	points.show()
+	
+	+-----------------+
+	|            point|
+	+-----------------+
+	|Point(-1.0, -1.0)|
+	| Point(-1.0, 1.0)|
+	| Point(1.0, -1.0)|
+	+-----------------+
 	
 ### Polygon
 
@@ -66,4 +66,3 @@ points.show()
 	| Point(-1.0, 1.0)|Polygon(5, Vector...|
 	| Point(1.0, -1.0)|Polygon(5, Vector...|
 	+-----------------+--------------------+
-
