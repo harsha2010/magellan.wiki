@@ -84,6 +84,7 @@ We can transform shapes in Magellan using a transformer as follows:
 	  val p = point.transform(from)
 	  new Point(3.28084 * p.x, 3.28084 * p.y)
 	}
+
 	val uberTransformed = uber
 	  .withColumn("lambert", $"point".transform(transformer))
 	  .cache()
