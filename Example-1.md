@@ -97,7 +97,7 @@ We can transform shapes in Magellan using a transformer as follows:
 	  .drop("k")
 	  .cache()
 
-	joined.show()
+	joined.show(10)
 
 	+------+--------------------+--------------------+
 	|tripId|           timestamp|        neighborhood|
