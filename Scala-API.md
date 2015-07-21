@@ -4,7 +4,7 @@ Magellan is hosted on [Spark Packages](http://spark-packages.org/package/harsha2
 
 When launching the Spark Shell, Magellan can be included like any other spark package using the --packages option:
 
-	> $SPARK_HOME/bin/spark-shell --packages harsha2010:magellan:1.0.0-s_2.10
+	> $SPARK_HOME/bin/spark-shell --packages harsha2010:magellan:1.0.1-s_2.10
 
 A few common packages you might want to import within Magellan
 	
@@ -16,17 +16,19 @@ A few common packages you might want to import within Magellan
 
 ### Point
 
-	val points = sc.parallelize(Seq((-1.0, -1.0), (-1.0, 1.0), (1.0, -1.0))).toDF("x", "y").select(point($"x", $"y").as("point"))
+val points = sc.parallelize(Seq((-1.0, -1.0), (-1.0, 1.0), (1.0, -1.0)))
+  .toDF("x", "y")
+  .select(point('x, 'y).as("point"))
+
+points.show()
 	
-	points.show()
-	
-	+-----------------+
-	|            point|
-	+-----------------+
-	|Point(-1.0, -1.0)|
-	| Point(-1.0, 1.0)|
-	| Point(1.0, -1.0)|
-	+-----------------+
++-----------------+
+|            point|
++-----------------+
+|Point(-1.0, -1.0)|
+| Point(-1.0, 1.0)|
+| Point(1.0, -1.0)|
++-----------------+
 	
 ### Polygon
 
