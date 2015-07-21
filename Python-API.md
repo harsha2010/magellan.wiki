@@ -1,56 +1,70 @@
 # Python API
 
-Magellan is hosted on [Spark Packages](http://spark-packages.org/package/harsha2010/magellan)
+Magellan is hosted on [Spark Packages](http://spark-packages.org/package/harsha2010/magellan).
 
-When launching the Spark Shell, Magellan can be included like any other spark package using the --packages option:
+When launching the Spark Shell, Magellan can be included like any other spark package using the `--packages` option:
 
-	> $SPARK_HOME/bin/pyspark --packages harsha2010:magellan:1.0.0-s_2.10
+	> $SPARK_HOME/bin/pyspark --packages harsha2010:magellan:1.0.1-s_2.10
 
-A few common packages you might want to import within Magellan
+For this example, you may want to import the following:
 	
-	from magellan.types import Point
+	from magellan.types import Point, Polygon
 	from pyspark.sql import Row, SQLContext
 
 ## Data Structures
 
 ### Point
 
-	Record = Row("id", "point")
-	df = sc.parallelize([(0, Point(1.0, 1.0)),
-                     	  (1, Point(1.0, 2.0)),
-                     	  (2, Point(-1.5, 1.5)),
-                     	  (3, Point(3.5, 0.0))]) \
-			.map(lambda x: Record(*x)).toDF()
+	PointRecord = Row("id", "point")
+	points = sc.parallelize([
+	  (0, Point(-1.0, -1.0)),
+	  (1, Point(-1.0, 1.0)),
+	  (2, Point(1.0, -1.0))])\
+	.map(lambda x: PointRecord(*x))
+	.toDF()
 
-	df.show()
+	points.show()
 	
-	+--+------------+
-	|id|       point|
-	+--+------------+
-	| 0| [1,1.0,1.0]|
-	| 1| [1,1.0,2.0]|
-	| 2|[1,-1.5,1.5]|
-	| 3| [1,3.5,0.0]|
-	+--+------------+
+	+--+-------------+
+	|id|        point|
+	+--+-------------+
+	| 0|[1,-1.0,-1.0]|
+	| 1| [1,-1.0,1.0]|
+	| 2| [1,1.0,-1.0]|
+	+--+-------------+
 
 ### Polygon
 
-	from magellan.types import Polygon
 	PolygonRecord = Row("id", "polygon")
 	
-	polygondf = sc.parallelize([(0, Polygon([0],    [Point(2.5, 2.5), Point(2.5, 2.75), Point(2.75, 2.75), Point(2.5, 2.5)])),
-    							 (1, Polygon([0], [Point(0.5, 0.5), Point(0.5, 0.75), Point(0.75, 0.75), Point(0.5, 0.5)])),
-                				 (2, Polygon([0], [Point(0.0, 0.0), Point(0.0, 1.0), Point(1.0, 1.0), Point(1.0, 0.0), Point(0.0, 0.0)]))]) \
-                 .map(lambda x: PolygonRecord(*x)).toDF()
-                 
-	polygondf.show()                 
+	square = [
+	  Point(1.0, 1.0),
+	  Point(1.0, -1.0),
+	  Point(-1.0, -1.0),
+	  Point(-1.0, 1.0),
+	  Point(1.0, 1.0)
+	]
+
+	rect = [
+	  Point(0.0, 0.0),
+	  Point(2.0, 0.0),
+	  Point(2.0, 1.0),
+	  Point(0.0, 1.0),
+	  Point(0.0, 0.0)
+	]
+
+	polygons = sc.parallelize([
+	  (0, Polygon([0], square)),
+	  (1, Polygon([0], rect))])\
+	.map(lambda x: PolygonRecord(*x))
+	.toDF()
+    	         
+	polygons.show()                 
                  
 	+--+--------------------+
 	|id|             polygon|
 	+--+--------------------+
 	| 0|[5,ArrayBuffer(0)...|
 	| 1|[5,ArrayBuffer(0)...|
-	| 2|[5,ArrayBuffer(0)...|
 	+--+--------------------+
                  
-
