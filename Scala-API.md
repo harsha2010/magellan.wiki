@@ -21,7 +21,7 @@ A few common packages you might want to import within Magellan
 	    (-1.0, 1.0),
 	    (1.0, -1.0)))
 	  .toDF("x", "y")
-	  .select(point('x, 'y).as("point"))
+	  .select(point($"x", $"y").as("point"))
 	
 	points.show()
 	
@@ -69,15 +69,12 @@ A few common packages you might want to import within Magellan
 
 ### within
 
-	polygons.select(point(0.5, 0.5).within('polygon)).collect()
-	> Array[org.apache.spark.sql.Row] = Array([true], [true])
-
-	polygons.select(point(0.5, 0.0).within('polygon)).collect()
-	> Array[org.apache.spark.sql.Row] = Array([true], [false])
+	polygons.select(point(0.5, 0.5).within($"polygon")).collect() // true, true
+	polygons.select(point(0.5, 0.0).within($"polygon")).collect() // true, false
 
 ### intersects
 
-	points.join(polygons).where($"point" intersects $"polygon").show()
+	points.join(polygons).where($"point".intersects($"polygon")).show()
 	
 	+-----------------+--------------------+
 	|            point|             polygon|
