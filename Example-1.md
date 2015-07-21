@@ -92,7 +92,27 @@ We can transform shapes in Magellan using a transformer as follows:
 	val joined = uberTransformed
 	  .join(neighborhoods)
 	  .where($"lambert".within($"polygon"))
+	  .select($"tripId", $"timestamp", explode($"metadata").as(Seq("k", "v")))
+	  .withColumnRenamed("v", "neighborhood")
+	  .drop("k")
 	  .cache()
+
+	joined.show()
+
+	+------+--------------------+--------------------+
+	|tripId|           timestamp|        neighborhood|
+	+------+--------------------+--------------------+
+	| 00002|2007-01-06T06:23:...|Marina           ...|
+	| 00006|2007-01-04T01:04:...|Marina           ...|
+	| 00008|2007-01-03T00:59:...|Castro/Upper Mark...|
+	| 00011|2007-01-06T09:08:...|Russian Hill     ...|
+	| 00014|2007-01-02T05:18:...|Mission          ...|
+	| 00016|2007-01-04T14:08:...|South of Market  ...|
+	| 00017|2007-01-07T05:56:...|Bernal Heights   ...|
+	| 00018|2007-01-02T06:02:...|Financial Distric...|
+	| 00023|2007-01-05T06:12:...|Western Addition ...|
+	| 00026|2007-01-07T07:06:...|Downtown/Civic Ce...|
+	+------+--------------------+--------------------+
 
 We can also look up a point by its latitude and longitude, convert it to Lambert coordinates using the transformer above, and see what neighborhood this point belongs to as follows:
 
