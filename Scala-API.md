@@ -16,7 +16,10 @@ A few common packages you might want to import within Magellan
 
 ### Point
 
-	val points = sc.parallelize(Seq((-1.0, -1.0), (-1.0, 1.0), (1.0, -1.0)))
+	val points = sc.parallelize(Seq(
+	    (-1.0, -1.0),
+	    (-1.0, 1.0),
+	    (1.0, -1.0)))
 	  .toDF("x", "y")
 	  .select(point('x, 'y).as("point"))
 	
@@ -32,20 +35,33 @@ A few common packages you might want to import within Magellan
 	
 ### Polygon
 
-	case class PolygonRecord(polygon: Polygon)
+	case class PolygonWrapper(polygon: Polygon)
 	
-	val ring = Array(new Point(1.0, 1.0), new Point(1.0, -1.0),
-      new Point(-1.0, -1.0), new Point(-1.0, 1.0),
-      new Point(1.0, 1.0))
-    val polygons = sc.parallelize(Seq(
-        PolygonRecord(new Polygon(Array(0), ring))
-      )).toDF()
-      
-    polygons.show()
-    
-    +--------------------+
+	val square = Array(
+	  new Point(1.0, 1.0),
+	  new Point(1.0, -1.0),
+	  new Point(-1.0, -1.0),
+	  new Point(-1.0, 1.0),
+	  new Point(1.0, 1.0))
+
+	val rect = Array(
+	  new Point(0.0, 0.0),
+	  new Point(2.0, 0.0),
+	  new Point(2.0, -1.0),
+	  new Point(0.0, -1.0),
+	  new Point(0.0, 0.0))
+	
+	val polygons = sc.parallelize(Seq(
+	  PolygonWrapper(new Polygon(Array(0), square)),
+	  PolygonWrapper(new Polygon(Array(0), rect))
+	)).toDF()
+	
+	polygons.show()
+	
+	+--------------------+
 	|             polygon|
 	+--------------------+
+	|Polygon(5, Vector...|
 	|Polygon(5, Vector...|
 	+--------------------+
 
