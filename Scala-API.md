@@ -69,7 +69,11 @@ A few common packages you might want to import within Magellan
 
 ### within
 
-	polygons.select(point(0.5, 0.5) within $"polygon").count()
+	polygons.select(point(0.5, 0.5).within('polygon)).collect()
+	> Array[org.apache.spark.sql.Row] = Array([true], [true])
+
+	polygons.select(point(0.5, 0.0).within('polygon)).collect()
+	> Array[org.apache.spark.sql.Row] = Array([true], [false])
 
 ### intersects
 
