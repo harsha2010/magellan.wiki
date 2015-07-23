@@ -21,7 +21,7 @@ For this example, you may want to import the following:
 	  (0, Point(-1.0, -1.0)),
 	  (1, Point(-1.0, 1.0)),
 	  (2, Point(1.0, -1.0))])\
-	.map(lambda x: PointRecord(*x))
+	.map(lambda x: PointRecord(*x))\
 	.toDF()
 
 	points.show()
