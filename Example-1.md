@@ -16,7 +16,7 @@ Read the Uber dataset into a `DataFrame`:
 
 	case class UberRecord(tripId: String, timestamp: String, point: Point)
 
-	val uber = sc.textFile("/path/to/all.tsv").
+	val uber = sc.textFile("/uber.tsv").
 	  map { line =>
 	    val parts = line.split("\t")
 	    val tripId = parts(0)
