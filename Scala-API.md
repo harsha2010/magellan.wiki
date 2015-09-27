@@ -19,9 +19,9 @@ For this example, you may want to import the following:
 	val points = sc.parallelize(Seq(
 	    (-1.0, -1.0),
 	    (-1.0, 1.0),
-	    (1.0, -1.0)))
-	  .toDF("x", "y")
-	  .select(point($"x", $"y").as("point"))
+	    (1.0, -1.0))).
+	  toDF("x", "y").
+	  select(point($"x", $"y").as("point"))
 	
 	points.show()
 	
