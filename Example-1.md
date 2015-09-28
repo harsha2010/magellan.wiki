@@ -124,3 +124,8 @@ We can also look up a point by its latitude and longitude, convert it to Lambert
 	neighborhoods.filter(point(6002280.813350363, 2119807.1564569413).within($"polygon")).
 	  select($"metadata"("neighborho")).
 	  show()
+
+Now that we have the neighborhood as a context, lets look at the neighborhoods with least uber trips
+
+    import org.apache.spark.sql.functions._
+    joined.groupBy($"neighborhood").agg(countDistinct("tripId").as("trips")).orderBy("trips").show()
