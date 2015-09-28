@@ -6,11 +6,12 @@ Our goal in this example is to join the Uber dataset with the San Francisco neig
 
 Some imports first:
 
-	import magellan.{Point, Polygon, PolyLine}
-	import magellan.coord.NAD83
-	import org.apache.spark.sql.magellan.dsl.expressions._
-	import org.apache.spark.sql.Row
-	import org.apache.spark.sql.types._
+import magellan.{Point, Polygon, PolyLine}
+import magellan.coord.NAD83
+import org.apache.spark.sql.magellan.MagellanContext
+import org.apache.spark.sql.magellan.dsl.expressions._
+import org.apache.spark.sql.Row
+import org.apache.spark.sql.types._
 
 Read the Uber dataset into a `DataFrame`:
 
