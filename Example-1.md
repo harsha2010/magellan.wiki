@@ -13,6 +13,10 @@ Some imports first:
     import org.apache.spark.sql.Row
     import org.apache.spark.sql.types._
 
+Initialize a new SQL Context 
+
+    val magellanContext = new MagellanContext(sc)
+
 Read the Uber dataset into a `DataFrame`:
 
 	case class UberRecord(tripId: String, timestamp: String, point: Point)
@@ -44,7 +48,7 @@ Read the Uber dataset into a `DataFrame`:
 
 Read the SF neighborhoods shapefiles into a `DataFrame`:
 
-	val neighborhoods = sqlContext.read.format("magellan").
+	val neighborhoods = magellanContext.read.format("magellan").
 	  load("/neighborhoods").
 	  select($"polygon", $"metadata").
 	  cache()
