@@ -232,5 +232,5 @@ That is, nearly 39% of all the trips that originate from SOMA end up in SOMA: as
 
 As we see, once we add geospatial context to the Uber dataset, we end up with a fascinating array of questions we can ask about the nature of Uber trips in the city of San Francisco. 
 
-In this blog post, we have shown how to use Magellan to perform geospatial analysis on Spark. Hopefully this would have whet your appetite on how easy and elegant it is to incorporate geospatial context in your applications using Magellan.
-In the next blog post we will go under the hood to examine how Magellan leverages Spark SQL, Data Frames and Catalyst to provide elegant and simple user APIs while ensuring that spatial queries can execute efficiently.
+In this article, we have shown how to use Magellan to perform geospatial analysis on Spark. Hopefully this would have whet your appetite on how easy and elegant it is to incorporate geospatial context in your applications using Magellan.
+In subsequent articles we will go under the hood to examine how Magellan leverages Spark SQL, Data Frames and Catalyst to provide elegant and simple user APIs while ensuring that spatial queries can execute efficiently.
