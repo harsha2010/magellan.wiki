@@ -6,27 +6,32 @@ Our goal in this example is to join the Uber dataset with the San Francisco neig
 
 Some imports first:
 
-	import magellan.{Point, Polygon, PolyLine}
-	import magellan.coord.NAD83
-	import org.apache.spark.sql.magellan.dsl.expressions._
-	import org.apache.spark.sql.Row
-	import org.apache.spark.sql.types._
+    import magellan.{Point, Polygon, PolyLine}
+    import magellan.coord.NAD83
+    import org.apache.spark.sql.magellan.MagellanContext
+    import org.apache.spark.sql.magellan.dsl.expressions._
+    import org.apache.spark.sql.Row
+    import org.apache.spark.sql.types._
+
+Initialize a new SQL Context 
+
+    val magellanContext = new MagellanContext(sc)
 
 Read the Uber dataset into a `DataFrame`:
 
 	case class UberRecord(tripId: String, timestamp: String, point: Point)
 
-	val uber = sc.textFile("/path/to/all.tsv")
-	  .map { line =>
+	val uber = sc.textFile("/uber.tsv").
+	  map { line =>
 	    val parts = line.split("\t")
 	    val tripId = parts(0)
 	    val timestamp = parts(1)
 	    val point = Point(parts(3).toDouble, parts(2).toDouble)
 	    UberRecord(tripId, timestamp, point)
-	  }
-	  .repartition(100)
-	  .toDF()
-	  .cache()
+	  }.
+	  repartition(100).
+	  toDF().
+	  cache()
 	
 	uber.show(5)
 	
@@ -43,10 +48,10 @@ Read the Uber dataset into a `DataFrame`:
 
 Read the SF neighborhoods shapefiles into a `DataFrame`:
 
-	val neighborhoods = sqlContext.read.format("magellan")
-	  .load("/path/to/sf_neighborhoods")
-	  .select($"polygon", $"metadata")
-	  .cache()
+	val neighborhoods = magellanContext.read.format("magellan").
+	  load("/neighborhoods").
+	  select($"polygon", $"metadata").
+	  cache()
 
 	neighborhoods.select(explode($"metadata").as(Seq("k", "v"))).show()
 	
@@ -85,17 +90,17 @@ We can transform shapes in Magellan using a transformer as follows:
 	  new Point(3.28084 * p.x, 3.28084 * p.y)
 	}
 
-	val uberTransformed = uber
-	  .withColumn("lambert", $"point".transform(transformer))
-	  .cache()
+	val uberTransformed = uber.
+	  withColumn("lambert", $"point".transform(transformer)).
+	  cache()
 	
-	val joined = uberTransformed
-	  .join(neighborhoods)
-	  .where($"lambert".within($"polygon"))
-	  .select($"tripId", $"timestamp", explode($"metadata").as(Seq("k", "v")))
-	  .withColumnRenamed("v", "neighborhood")
-	  .drop("k")
-	  .cache()
+	val joined = neighborhoods.
+	  join(uberTransformed).
+	  where($"lambert".within($"polygon")).
+	  select($"tripId", $"timestamp", explode($"metadata").as(Seq("k", "v"))).
+	  withColumnRenamed("v", "neighborhood").
+	  drop("k").
+	  cache()
 
 	joined.show(10)
 
@@ -116,6 +121,11 @@ We can transform shapes in Magellan using a transformer as follows:
 
 We can also look up a point by its latitude and longitude, convert it to Lambert coordinates using the transformer above, and see what neighborhood this point belongs to as follows:
 
-	neighborhoods.filter(point(6002280.813350363, 2119807.1564569413).within($"polygon"))
-	  .select($"metadata"("neighborho"))
-	  .show()
+	neighborhoods.filter(point(6002280.813350363, 2119807.1564569413).within($"polygon")).
+	  select($"metadata"("neighborho")).
+	  show()
+
+Now that we have the neighborhood as a context, lets look at the neighborhoods with least uber trips
+
+    import org.apache.spark.sql.functions._
+    joined.groupBy($"neighborhood").agg(countDistinct("tripId").as("trips")).orderBy("trips").show()
