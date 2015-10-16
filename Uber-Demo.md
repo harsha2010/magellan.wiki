@@ -6,7 +6,7 @@ To benefit from spatial context in a predictive analytics application, we need t
 
 Unfortunately, if you are working with geospatial data and big datasets that need spatial context, there are no open source tools that make it easy for you to parse and efficiently query spatial datasets at scale. This poses significant challenges for leveraging geospatial data in business intelligence and predictive analytics applications.
 
-This is the problem that Magellen sets out to solve. Magellan is an open source library for Geospatial Analytics that uses Spark as the underlying execution engine. Megallan facilitates geospatial queries and builds upon Spark to solve hard problems of dealing with geospatial data at scale.
+This is the problem that Magellan sets out to solve. Magellan is an open source library for Geospatial Analytics that uses Spark as the underlying execution engine. Magellan facilitates geospatial queries and builds upon Spark to solve hard problems of dealing with geospatial data at scale.
 
 In this blog post, we will introduce the problem of geospatial analytics and show how Magellan allows users to ingest geospatial data and run spatial queries at scale. 
 
