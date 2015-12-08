@@ -57,7 +57,7 @@ For this example, you may want to import the following:
 	polygons = sc.parallelize([
 	  (0, Polygon([0], square)),
 	  (1, Polygon([0], rect))])\
-	.map(lambda x: PolygonRecord(*x))
+	.map(lambda x: PolygonRecord(*x)) \
 	.toDF()
     	         
 	polygons.show()                 
