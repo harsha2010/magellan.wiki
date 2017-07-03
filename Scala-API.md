@@ -4,7 +4,7 @@ Magellan is hosted on [Spark Packages](http://spark-packages.org/package/harsha2
 
 When launching the Spark Shell, Magellan can be included like any other spark package using the `--packages` option:
 
-	> $SPARK_HOME/bin/spark-shell --packages harsha2010:magellan:1.0.1-s_2.10
+	> $SPARK_HOME/bin/spark-shell --packages harsha2010:magellan:1.0.4-s_2.11
 
 For this example, you may want to import the following:
 	
@@ -20,8 +20,8 @@ For this example, you may want to import the following:
 	    (-1.0, -1.0),
 	    (-1.0, 1.0),
 	    (1.0, -1.0))).
-	  toDF("x", "y").
-	  select(point($"x", $"y").as("point"))
+	    toDF("x", "y").
+	    select(point($"x", $"y").as("point"))
 	
 	points.show()
 	
@@ -38,18 +38,18 @@ For this example, you may want to import the following:
 	case class PolygonRecord(polygon: Polygon)
 	
 	val square = Array(
-	  new Point(1.0, 1.0),
-	  new Point(1.0, -1.0),
-	  new Point(-1.0, -1.0),
-	  new Point(-1.0, 1.0),
-	  new Point(1.0, 1.0))
+	  Point(1.0, 1.0),
+	  Point(1.0, -1.0),
+	  Point(-1.0, -1.0),
+	  Point(-1.0, 1.0),
+	  Point(1.0, 1.0))
 
 	val rect = Array(
-	  new Point(0.0, 0.0),
-	  new Point(2.0, 0.0),
-	  new Point(2.0, 1.0),
-	  new Point(0.0, 1.0),
-	  new Point(0.0, 0.0))
+	  Point(0.0, 0.0),
+	  Point(2.0, 0.0),
+	  Point(2.0, 1.0),
+	  Point(0.0, 1.0),
+	  Point(0.0, 0.0))
 	
 	val polygons = sc.parallelize(Seq(
 	  PolygonRecord(new Polygon(Array(0), square)),
