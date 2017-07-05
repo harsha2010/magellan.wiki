@@ -35,7 +35,7 @@ For this example, you may want to import the following:
 	
 ### Polygon
 
-	case class PolygonRecord(polygon: Polygon)
+	case class PolygonRecord(polygon: magellan.Polygon)
 	
 	val square = Array(
 	  Point(1.0, 1.0),
@@ -52,8 +52,8 @@ For this example, you may want to import the following:
 	  Point(0.0, 0.0))
 	
 	val polygons = sc.parallelize(Seq(
-	  PolygonRecord(new Polygon(Array(0), square)),
-	  PolygonRecord(new Polygon(Array(0), rect))
+	  PolygonRecord(Polygon(Array(0), square)),
+	  PolygonRecord(Polygon(Array(0), rect))
 	)).toDF()
 	
 	polygons.show()
