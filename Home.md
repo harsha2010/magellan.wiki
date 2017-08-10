@@ -1,1 +1,1 @@
-Gitter channel for discussions on Magellan: https://gitter.im/magellan-dev/
+Please visit the Gitter channel for discussions on Magellan: https://gitter.im/magellan-dev/
