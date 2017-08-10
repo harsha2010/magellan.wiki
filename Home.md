@@ -1,1 +1,1 @@
-Welcome to the magellan wiki!
+Gitter channel for discussions on Magellan: https://gitter.im/magellan-dev/
